@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Active Kids Platform</title>
+<meta name="description" content="Active Kids Baku: uşaqlar üçün oyunlar və fəaliyyətlər. Игры и занятия для детей.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--n:#26324a;--c:#faf5ed;--t:#de8b70;--b:#f3cd78;--s:#96b294}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c);color:var(--n);font:17px/1.55 Nunito,system-ui,sans-serif}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;align-items:center;gap:12px}
+.logo{font:700 26px Lora,serif}
+.logo span{color:var(--t)}
+.hero{background:var(--n);color:var(--c);border-radius:32px;padding:clamp(28px,5vw,60px);position:relative;overflow:hidden}
+.hero h1{font:700 clamp(36px,6vw,68px)/1.05 Lora,serif;margin:0;color:var(--b);max-width:12ch}
+.hero p{font-size:clamp(18px,2vw,22px);max-width:36em;margin:16px 0 0;font-weight:700}
+.hero p small{display:block;opacity:.7;font-size:.85em}
+.arch{position:absolute;right:-60px;bottom:-60px;width:min(46%,380px);opacity:.95}
+h2{font:700 clamp(28px,3.5vw,40px) Lora,serif;margin:40px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:block;text-decoration:none;color:var(--n);background:#fff;border-radius:26px;padding:24px;box-shadow:0 8px 0 var(--t);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card b{display:block;font:700 26px/1.15 Lora,serif}
+.card i{display:block;font-style:normal;opacity:.7;font-weight:800;margin-top:4px}
+.card em{display:inline-block;font-style:normal;margin-top:14px;background:var(--b);border-radius:999px;padding:6px 16px;font-weight:900}
+.card.soon{box-shadow:0 8px 0 var(--s);opacity:.75}
+.card.soon em{background:var(--s)}
+footer{opacity:.75;font-weight:700;padding-bottom:40px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">Active <span>Kids</span></div></header>
+<main>
+<section class="hero">
+<svg class="arch" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 200a80 80 0 0 1 160 0" fill="none" stroke="#de8b70" stroke-width="22"/><path d="M46 200a54 54 0 0 1 108 0" fill="none" stroke="#f3cd78" stroke-width="22"/><path d="M72 200a28 28 0 0 1 56 0" fill="none" stroke="#96b294" stroke-width="22"/><circle cx="160" cy="50" r="22" fill="#f3cd78"/></svg>
+<h1>Uşaqlar üçün oyunlar</h1>
+<p>Active Kids Baku platforması: ağıllı və əyləncəli oyunlar, böyük ekranda birlikdə oynamaq üçün.<small>Платформа Active Kids Baku: умные и весёлые игры для всей группы на большом экране.</small></p>
+</section>
+<h2>Oyunlar · Игры</h2>
+<div class="grid">
+<a class="card" href="new-year-games/"><b>Yeni il bayramı oyunları</b><i>Новогодние игры · New Year Party Games</i><i>Şaxta babanın sirli otağı + Sirli hədiyyə qutusu</i><em>Oyna →</em></a>
+<div class="card soon"><b>Tezliklə</b><i>Скоро · Coming soon</i><i>Yeni oyunlar və fəaliyyətlər</i><em>Gözləyin</em></div>
+</div>
+</main>
+<footer>Active Kids Baku · Azadlıq pr. 39, Bakı</footer>
+</body>
+</html>

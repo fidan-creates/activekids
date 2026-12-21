@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeni il intellektual oyunları</title>
+<meta name="claude:search" content="Two playable New Year quiz games for children, shown full screen on a display. A memory game with a festive room to memorise, questions and spot-the-difference, and a guessing game with clues, zoom-in pictures, emoji riddles and sound rounds. Navy and cream screens with a live team scoreboard, in Azerbaijani with Russian subtitles. Like a party quiz show or kids' game show.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--n:#26324a;--d:#1a2236;--c:#faf5ed;--t:#de8b70;--b:#f3cd78;--s:#96b294}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--d);color:var(--c);font:17px/1.4 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+small{font-size:.62em;opacity:.75;font-weight:700}
+#app{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--n);flex-wrap:wrap}
+.brand{font:700 19px Lora,serif;color:var(--b)}
+#prog{flex:1;font-weight:800;opacity:.85}
+.hb{background:#ffffff17;font-weight:800;font-size:15px}
+.hb:hover{background:#ffffff2a}
+#stage{position:relative;overflow:hidden;padding:16px}
+#view{position:absolute;inset:16px}
+footer{display:flex;gap:12px;padding:10px 16px;background:var(--n);align-items:stretch;flex-wrap:wrap}
+#teams{display:flex;gap:10px;flex:1 1 520px;flex-wrap:wrap}
+.tm{flex:1 1 170px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;background:#ffffff0d;border-radius:16px;padding:6px 12px 8px;border-top:6px solid var(--tc)}
+.tm input{background:transparent;border:0;border-bottom:1px dashed #ffffff30;color:var(--c);font:800 17px Nunito,sans-serif;width:100%;padding:2px 0}
+.tm .sc{grid-row:1/3;grid-column:2;font:900 clamp(36px,4vw,56px)/1 Nunito,sans-serif;color:var(--tc);align-self:center;min-width:1.2em;text-align:right}
+.tm .sc.bump{animation:bump .45s}
+.pm{display:flex;gap:5px;flex-wrap:wrap}
+.pm button{padding:2px 10px;background:#ffffff1a;font-weight:900;font-size:16px}
+.pm button:hover{background:#ffffff33}
+#ctl{display:flex;gap:8px;align-items:center;margin-left:auto}
+#next{background:var(--b);color:var(--n);font-weight:900;font-size:20px;padding:10px 24px;min-width:200px;min-height:60px}
+#next:hover{filter:brightness(1.07)}
+#next[hidden]{display:none}
+
+.scene{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:linear-gradient(#f3e3cc 66.6%,#c98f6d 0)}
+.scene svg,.qside svg{width:100%;height:100%;display:block}
+.chip{position:absolute;top:18px;left:18px;background:var(--n);padding:10px 20px;border-radius:999px;font-weight:900;font-size:clamp(18px,2.2vw,30px);box-shadow:0 6px 20px #0004;max-width:calc(100% - 170px)}
+.timer{position:absolute;top:14px;right:18px;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font:900 54px Nunito,sans-serif;color:var(--n);background:conic-gradient(var(--t) calc(var(--p)*1%),#faf5edcc 0);box-shadow:0 6px 20px #0004}
+.timer span{width:92px;height:92px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.timer.low span{background:#ffe1d6;animation:bump .5s}
+.curtain{position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;text-align:center;padding:20px;background:radial-gradient(circle at 20% 30%,#ffffff22 0 3px,transparent 4px) 0 0/90px 90px,radial-gradient(circle at 70% 60%,#ffffff18 0 2px,transparent 3px) 0 0/70px 70px,var(--n);animation:fade .5s}
+.curtain h2{font:700 clamp(40px,6vw,88px)/1.05 Lora,serif;margin:0;color:var(--b)}
+.curtain p{font-size:clamp(20px,2.4vw,32px);margin:.4em 0 0;font-weight:800}
+.qm{font:900 clamp(90px,14vw,200px)/1 Lora,serif;color:var(--b)}
+.ru{display:block;opacity:.72;font-weight:700;font-size:.58em;margin-top:.35em}
+
+.qgrid,.cgrid,.zgrid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+.cgrid,.zgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.qside{position:relative;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#f3e3cc}
+.qnum{color:var(--b);font-weight:900;font-size:clamp(18px,1.8vw,26px);margin-bottom:10px}
+.qtext{font:900 clamp(30px,4.2vw,66px)/1.1 Nunito,sans-serif}
+.ans{display:inline-block;background:var(--b);color:var(--n);font:900 clamp(36px,5vw,84px)/1.05 Nunito,sans-serif;padding:14px 30px;border-radius:24px;margin-top:22px;animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.ans small{display:block;font-size:.42em;margin-top:4px}
+.pts{display:inline-block;background:var(--s);color:var(--n);font-weight:900;border-radius:999px;padding:6px 16px;font-size:clamp(16px,1.6vw,22px);margin-top:18px}
+.fl{position:absolute;bottom:18px;left:18px;margin:0}
+.dlist{display:grid;gap:10px;margin-bottom:16px}
+.dlist span{background:#ffffff10;border-radius:16px;padding:10px 16px;font-weight:900;font-size:clamp(18px,2vw,30px);line-height:1.15;animation:slide .5s backwards}
+.dlist small{display:block;font-size:.65em}
+.ring{animation:spin 6s linear infinite;transform-box:fill-box;transform-origin:center}
+
+.clue{display:flex;gap:14px;align-items:center;background:#ffffff10;border-radius:20px;padding:14px 18px;margin-top:12px;font:800 clamp(22px,2.6vw,40px)/1.15 Nunito,sans-serif;animation:slide .5s}
+.clue .pts{margin:0;flex:none;font-size:clamp(18px,1.8vw,26px)}
+.boxw{position:relative;height:100%;display:grid;place-items:center}
+.box{width:min(100%,520px);max-height:90%;overflow:visible}
+.box .lid{transition:transform .8s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:0% 100%}
+.box.open .lid{transform:translate(-50px,-30px) rotate(-38deg)}
+.box:not(.open){animation:wiggle 2.4s ease-in-out infinite}
+.reveal{position:absolute;inset:0 26% 44%;display:grid;place-items:center;animation:rise .8s .25s backwards}
+.reveal svg{max-width:100%;max-height:100%}
+.bigemo{font-size:clamp(90px,14vw,200px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+
+.zf{aspect-ratio:1;width:min(100%,62vh);margin:auto;border-radius:50%;overflow:hidden;background:#f3e3cc;border:12px solid var(--b);box-shadow:0 0 0 10px var(--n),0 0 0 14px var(--t)}
+.zf svg{width:100%;height:100%;display:block}
+
+.center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.emo{font-size:clamp(70px,12vw,190px);line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;display:flex;gap:.25em;align-items:center;flex-wrap:wrap;justify-content:center}
+.emo span{font:900 .45em Nunito,sans-serif;color:var(--b)}
+.play{width:clamp(150px,20vw,240px);height:clamp(150px,20vw,240px);border-radius:50%;background:var(--b);box-shadow:0 0 0 14px #f3cd7833,0 0 0 30px #f3cd7814;padding:0;display:grid;place-items:center;margin:20px}
+.play svg{width:60%}
+.play.on{animation:pulse 1s ease-in-out infinite}
+.hint{font-weight:800;font-size:clamp(18px,2vw,26px);margin:8px 0 0}
+
+.intro{height:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.intro h2,.home h2,.fin h2{font:700 clamp(36px,5vw,76px)/1.05 Lora,serif;margin:0;color:var(--b)}
+.intro ol{margin:18px 0 0;padding-left:1.2em;font:800 clamp(19px,2.1vw,30px)/1.25 Nunito,sans-serif}
+.intro li{margin:.5em 0}
+.intro li small{display:block;font-size:.66em}
+.pic{display:grid;place-items:center;height:100%}
+.pic svg{max-height:100%;width:min(100%,460px)}
+.secn{font:900 clamp(22px,2.4vw,34px) Nunito,sans-serif;color:var(--t)}
+
+.home{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:18px;overflow:auto}
+.home .meta{font-weight:800;color:var(--s);margin:.3em 0 0;font-size:clamp(16px,1.6vw,22px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gcard{background:var(--c);color:var(--n);border-radius:26px;padding:20px;display:grid;grid-template-columns:minmax(90px,.7fr) minmax(0,1.3fr);gap:16px;align-items:center;text-align:left;box-shadow:0 10px 0 var(--t)}
+.gcard:nth-child(2){box-shadow:0 10px 0 var(--s)}
+.gcard:hover{transform:translateY(-3px)}
+.gcard svg{width:100%;max-height:220px}
+.gcard b{display:block;font:700 clamp(24px,2.6vw,38px)/1.1 Lora,serif}
+.gcard i{display:block;font-style:normal;font-weight:800;opacity:.7;margin-top:4px}
+.gcard em{display:inline-block;font-style:normal;margin-top:12px;background:var(--n);color:var(--b);border-radius:999px;padding:5px 14px;font-weight:900}
+.setup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:800}
+.setup .on{background:var(--b);color:var(--n)}
+.keys{opacity:.7;font-size:15px;margin:0;flex-basis:100%}
+
+.fin .pod{display:flex;gap:16px;align-items:flex-end;height:42vh;width:min(100%,900px);margin:18px 0}
+.pc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.pn{font-weight:900;font-size:clamp(16px,2vw,26px);margin-bottom:6px}
+.pb{background:var(--tc);border-radius:18px 18px 6px 6px;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;color:var(--n);font:900 clamp(30px,4vw,60px) Nunito,sans-serif;animation:grow 1.2s cubic-bezier(.3,1.3,.5,1) backwards;transform-origin:bottom}
+.fin>p{font-weight:800;font-size:clamp(20px,2.4vw,32px);margin:0}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-30px;width:12px;height:18px;border-radius:3px;animation:fall linear forwards}
+
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes bump{50%{transform:scale(1.35)}}
+@keyframes fade{from{opacity:0}}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+@keyframes rise{from{transform:translateY(60px) scale(.5);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}82%{transform:rotate(4deg)}88%{transform:rotate(-3deg)}94%{transform:rotate(2deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(800deg)}}
+@media(max-width:820px){
+ body{overflow:auto}
+ #app{height:auto;min-height:100dvh}
+ #stage{min-height:72vh}
+ .qgrid,.cgrid,.zgrid,.intro{grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;overflow:auto}
+ .boxw{height:34vh}
+ .pic{height:26vh}
+ .chip{font-size:16px;max-width:calc(100% - 120px)}
+ .timer{width:84px;height:84px;font-size:36px}.timer span{width:64px;height:64px}
+ #next{min-width:150px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <span class="brand">Active Kids</span>
+  <span id="prog">Yeni il intellektual oyunları</span>
+  <button class="hb" id="home">Əsas səhifə</button>
+  <button class="hb" id="res">Nəticələr</button>
+  <button class="hb" id="fs">Tam ekran</button>
+ </header>
+ <main id="stage"><div id="view"></div></main>
+ <footer>
+  <div id="teams"></div>
+  <div id="ctl"><button class="hb" id="back">← Geri</button><button id="next">Başla →</button></div>
+ </footer>
+</div>
+<script>
+{
+const RED='#d9453b',BLUE='#3f6fb5',GREEN='#4f9a5e',YEL='#f3cd78',PUR='#9b6bc2',ORG='#e08a3c',BRN='#a66a43',NAVY='#26324a',CRM='#faf5ed',GREY='#9aa0a8',BLK='#2f2f36',TERRA='#de8b70',SAGE='#96b294';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Sprites (drawn in their own small box) ---------- */
+function star(cx,cy,r,c){const p=[];for(let k=0;k<10;k++){const a=Math.PI/180*(-90+36*k),rr=k%2?r*.45:r;p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${c}" stroke="#0003" stroke-width="1.5" stroke-linejoin="round"/>`}
+const BP=[[32,52],[66,48],[50,80],[24,100],[78,98],[48,106],[62,74],[38,30]];
+const S={
+ tree:p=>`<rect x="42" y="112" width="16" height="22" rx="2" fill="#7a4b2e"/><path d="M50 58 L0 116 H100Z" fill="#3f7d55"/><path d="M50 32 L6 90 H94Z" fill="#478a5d"/><path d="M50 6 L12 60 H88Z" fill="#3f7d55"/>`+BP.slice(0,p.n??5).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${p.c}" stroke="#0003"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff8"/>`).join('')+star(50,7,11,p.d||YEL),
+ gift:p=>`<rect x="6" y="32" width="88" height="58" rx="4" fill="${p.c}"/><rect x="6" y="32" width="88" height="58" rx="4" fill="#0000" stroke="#0002" stroke-width="2"/><rect x="0" y="22" width="100" height="16" rx="3" fill="${p.c}" stroke="#0003" stroke-width="2"/><rect x="43" y="22" width="14" height="68" fill="${p.d}"/><ellipse cx="36" cy="15" rx="14" ry="8" fill="${p.d}" transform="rotate(-22 36 15)"/><ellipse cx="64" cy="15" rx="14" ry="8" fill="${p.d}" transform="rotate(22 64 15)"/><circle cx="50" cy="19" r="6" fill="${p.d}" stroke="#0002"/>`,
+ snowman:p=>`<path d="M27 62 L4 44 M73 62 L96 44" stroke="#7a4b2e" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="114" r="35" fill="#fff" stroke="#c9d3df" stroke-width="3"/><circle cx="50" cy="62" r="26" fill="#fff" stroke="#c9d3df" stroke-width="3"/><circle cx="50" cy="24" r="18" fill="#fff" stroke="#c9d3df" stroke-width="3"/><rect x="35" y="-14" width="30" height="22" rx="3" fill="${p.d}"/><rect x="27" y="5" width="46" height="6" rx="3" fill="${p.d}"/><circle cx="43" cy="20" r="2.8" fill="${NAVY}"/><circle cx="57" cy="20" r="2.8" fill="${NAVY}"/><path d="M50 24 L74 28 L50 31Z" fill="#ef7d2d"/><path d="M43 33 Q50 37 57 33" stroke="${NAVY}" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="30" y="38" width="40" height="9" rx="4" fill="${p.c}"/><rect x="54" y="42" width="9" height="24" rx="3" fill="${p.c}"/>`+[56,68,80,92].slice(0,p.n??3).map(y=>`<circle cx="50" cy="${y}" r="3.5" fill="${NAVY}"/>`).join(''),
+ cat:p=>`<path d="M76 98 Q106 86 92 54" stroke="${p.c}" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="82" rx="30" ry="27" fill="${p.c}"/><path d="M30 34 L33 8 L49 24Z M70 34 L67 8 L51 24Z" fill="${p.c}"/><path d="M34 26 L35 14 L43 22Z M66 26 L65 14 L57 22Z" fill="#f29bb0"/><circle cx="50" cy="40" r="22" fill="${p.c}"/><ellipse cx="42" cy="38" rx="4.5" ry="5.5" fill="#8fd36b"/><ellipse cx="58" cy="38" rx="4.5" ry="5.5" fill="#8fd36b"/><ellipse cx="42" cy="38" rx="1.6" ry="4" fill="#111"/><ellipse cx="58" cy="38" rx="1.6" ry="4" fill="#111"/><path d="M47 46 H53 L50 49Z" fill="#f29bb0"/><path d="M38 48 L18 45 M38 51 L18 55 M62 48 L82 45 M62 51 L82 55" stroke="#8a8f99" stroke-width="1.4"/><ellipse cx="38" cy="106" rx="9" ry="5" fill="${p.c}"/><ellipse cx="62" cy="106" rx="9" ry="5" fill="${p.c}"/>`+(p.d?`<path d="M29 24 Q50 12 71 24 Q74 6 84 -2 Q60 -6 29 24Z" fill="${p.d}"/><rect x="27" y="19" width="46" height="8" rx="4" fill="#fff"/><circle cx="84" cy="-2" r="5.5" fill="#fff"/>`:''),
+ sock:p=>`<path d="M30 -16 V2" stroke="#7a4b2e" stroke-width="2"/><path d="M12 10 H48 V62 Q48 92 22 96 Q2 98 2 82 Q2 70 14 66Z" fill="${p.c}"/><path d="M12 40 H48 V52 H12Z" fill="${p.d}"/><rect x="8" y="0" width="44" height="16" rx="4" fill="#fff"/>`,
+ bear:p=>`<circle cx="28" cy="14" r="11" fill="${p.c}"/><circle cx="72" cy="14" r="11" fill="${p.c}"/><circle cx="28" cy="14" r="5" fill="#0002"/><circle cx="72" cy="14" r="5" fill="#0002"/><ellipse cx="50" cy="82" rx="32" ry="28" fill="${p.c}"/><ellipse cx="50" cy="86" rx="18" ry="17" fill="#fff5"/><circle cx="50" cy="34" r="25" fill="${p.c}"/><ellipse cx="50" cy="42" rx="11" ry="8" fill="#fff6"/><ellipse cx="50" cy="39" rx="4.5" ry="3.2" fill="${NAVY}"/><circle cx="41" cy="30" r="2.8" fill="${NAVY}"/><circle cx="59" cy="30" r="2.8" fill="${NAVY}"/><ellipse cx="22" cy="102" rx="11" ry="8" fill="${p.c}" stroke="#0002"/><ellipse cx="78" cy="102" rx="11" ry="8" fill="${p.c}" stroke="#0002"/><path d="M50 60 L33 51 V69Z M50 60 L67 51 V69Z" fill="${p.d}" stroke="#0002"/><circle cx="50" cy="60" r="5" fill="${p.d}" stroke="#0002"/>`,
+ candle:p=>`<rect x="5" y="32" width="20" height="68" rx="3" fill="${p.c}" stroke="#0003" stroke-width="2"/><path d="M15 26 V33" stroke="#333" stroke-width="2"/><path d="M15 6 Q25 20 15 28 Q5 20 15 6Z" fill="#f7a83b"/><path d="M15 14 Q19 22 15 26 Q11 22 15 14Z" fill="#ffe7a1"/>`,
+ clock:p=>{const a=(p.h%12)*30;return `<circle cx="50" cy="50" r="45" fill="#fffaf0" stroke="${p.c}" stroke-width="9"/>`+[...Array(12)].map((_,i)=>`<line x1="50" y1="11" x2="50" y2="${i%3?15:18}" stroke="${NAVY}" stroke-width="${i%3?2:3.5}" transform="rotate(${i*30} 50 50)"/>`).join('')+`<g font-family="Nunito,sans-serif" font-weight="900" font-size="12" fill="${NAVY}" text-anchor="middle"><text x="50" y="30">12</text><text x="73" y="54">3</text><text x="50" y="78">6</text><text x="27" y="54">9</text></g><line x1="50" y1="50" x2="50" y2="32" stroke="${NAVY}" stroke-width="6.5" stroke-linecap="round" transform="rotate(${a} 50 50)"/><line x1="50" y1="50" x2="50" y2="17" stroke="${NAVY}" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" fill="#de4a3a"/>`},
+ penguin:p=>`<path d="M10 58 Q-4 80 10 92 M70 58 Q84 80 70 92" stroke="#1f2738" stroke-width="10" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="64" rx="32" ry="42" fill="#1f2738"/><ellipse cx="40" cy="70" rx="22" ry="33" fill="#fff"/><circle cx="40" cy="28" r="22" fill="#1f2738"/><ellipse cx="40" cy="32" rx="15" ry="13" fill="#fff"/><circle cx="33" cy="28" r="3" fill="#1f2738"/><circle cx="47" cy="28" r="3" fill="#1f2738"/><circle cx="34" cy="27" r="1" fill="#fff"/><circle cx="48" cy="27" r="1" fill="#fff"/><path d="M34 35 L46 35 L40 43Z" fill="#f29a2e"/><ellipse cx="28" cy="106" rx="11" ry="5" fill="#f29a2e"/><ellipse cx="52" cy="106" rx="11" ry="5" fill="#f29a2e"/><rect x="16" y="46" width="48" height="9" rx="4" fill="${p.c}"/><rect x="44" y="50" width="9" height="22" rx="3" fill="${p.c}"/>`,
+ mandarin:p=>`<circle cx="25" cy="27" r="19" fill="#f28c28"/><circle cx="25" cy="27" r="19" fill="none" stroke="#0002" stroke-width="1.5"/><circle cx="18" cy="20" r="5" fill="#fff4"/><path d="M25 9 Q34 0 43 6 Q34 13 25 9Z" fill="#4f9a5e"/><circle cx="25" cy="9" r="2" fill="#6b8f3a"/>`,
+ cane:p=>`<path d="M36 114 V36 A15 15 0 0 0 6 36" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M36 114 V36 A15 15 0 0 0 6 36" stroke="${p.c}" stroke-width="13" fill="none" stroke-dasharray="9 9"/><path d="M36 114 V36 A15 15 0 0 0 6 36" stroke="#0002" stroke-width="15" fill="none" stroke-linecap="round" opacity=".25"/>`,
+ star:p=>star(30,30,28,p.c)
+};
+const B={tree:[0,-4,100,138],gift:[0,6,100,84],snowman:[0,-16,100,168],cat:[0,-8,100,120],sock:[0,-16,60,114],bear:[0,2,100,108],candle:[0,6,30,94],clock:[0,0,100,100],penguin:[-6,4,92,108],mandarin:[0,2,50,46],cane:[0,14,50,106],star:[0,0,60,60]};
+const draw=o=>`<g transform="translate(${o.x} ${o.y}) scale(${o.s})">${S[o.t](o)}</g>`;
+function spr(t,p){const[x,y,w,h]=B[t],m=Math.max(w,h)*.06;return `<svg viewBox="${x-m} ${y-m} ${w+2*m} ${h+2*m}" aria-hidden="true">${S[t](p)}</svg>`}
+function ring(o){const[bx,by,bw,bh]=B[o.t],cx=o.x+(bx+bw/2)*o.s,cy=o.y+(by+bh/2)*o.s,r=Math.max(bw,bh)*o.s/2+22;return `<circle class="ring" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e5533d" stroke-width="10" stroke-dasharray="28 14" stroke-linecap="round"/>`}
+
+/* ---------- The room ---------- */
+const ROOM=(()=>{let s=`<rect width="1600" height="900" fill="#f3e3cc"/>`;for(let x=0;x<1600;x+=80)s+=`<rect x="${x}" width="40" height="600" fill="#efd9bc"/>`;
+ s+=`<rect y="600" width="1600" height="300" fill="#c98f6d"/>`;for(let y=660;y<900;y+=60)s+=`<line x1="0" x2="1600" y1="${y}" y2="${y}" stroke="#b67c5c" stroke-width="3"/>`;
+ s+=`<rect y="590" width="1600" height="16" fill="#a8694c"/><ellipse cx="800" cy="790" rx="620" ry="88" fill="${SAGE}" opacity=".6"/>`;
+ s+=`<rect x="1150" y="120" width="300" height="280" rx="12" fill="${NAVY}"/><circle cx="1390" cy="180" r="28" fill="${YEL}"/>`;for(let k=0;k<28;k++)s+=`<circle cx="${1165+(k*73)%270}" cy="${140+(k*47)%250}" r="${3+k%3}" fill="#fff" opacity=".85"/>`;
+ s+=`<path d="M1150 360 Q1230 330 1300 360 T1450 355 V400 H1150Z" fill="#fff"/><rect x="1150" y="120" width="300" height="280" rx="12" fill="none" stroke="#fffaf0" stroke-width="14"/><path d="M1300 120 V400 M1150 260 H1450" stroke="#fffaf0" stroke-width="10"/>`;
+ s+=`<path d="M0 38 Q200 110 400 38 T800 38 T1200 38 T1600 38" stroke="#3f7d55" stroke-width="6" fill="none"/>`;const L=[RED,YEL,BLUE,GREEN];for(let k=0;k<32;k++){const x=25+50*k,y=38+52*Math.sin(Math.PI*(x%400)/400)*.7;s+=`<ellipse cx="${x}" cy="${y+10}" rx="8" ry="11" fill="${L[k%4]}"/>`}
+ return s})();
+const scene=(items,hl=[])=>`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Otaq">${ROOM}${items.filter(o=>!o.hide).map(draw).join('')}${hl.map(ring).join('')}</svg>`;
+function applyDiff(items,ch){const a=items.map(o=>({...o})),marks=[];ch.forEach(c=>{if(c.add){a.push({...c.add});marks.push(c.add)}else{const o=a[c.i];marks.push({...o});if(c.del)o.hide=1;else Object.assign(o,c.set)}});return{a,marks}}
+
+/* ---------- Game 1: rooms ---------- */
+const ROOMS=[
+ {lvl:'Raund 1 · Asan',t:20,items:[
+  {t:'tree',x:120,y:250,s:3.4,c:RED,n:5,d:YEL},
+  {t:'gift',x:520,y:660,s:1.5,c:RED,d:YEL},
+  {t:'gift',x:690,y:700,s:1.15,c:BLUE,d:CRM},
+  {t:'gift',x:830,y:655,s:1.6,c:YEL,d:RED},
+  {t:'cat',x:1050,y:600,s:2,c:GREY,d:RED},
+  {t:'snowman',x:1320,y:480,s:2.2,c:BLUE,d:NAVY,n:3}],
+  q:[['Otaqda neçə hədiyyə var idi?','Сколько было подарков?','3','три',[1,2,3]],
+     ['Pişiyin papağı hansı rəngdə idi?','Какого цвета была шапка у кота?','Qırmızı','Красная',[4]]],
+  ch:[{i:4,set:{d:GREEN},az:'Pişiyin papağı yaşıl oldu',ru:'Шапка кота стала зелёной'},
+      {i:2,del:1,az:'Göy hədiyyə yox oldu',ru:'Синий подарок исчез'}]},
+ {lvl:'Raund 2 · Asan',t:20,items:[
+  {t:'snowman',x:150,y:430,s:2.4,c:BLUE,d:NAVY,n:3},
+  {t:'penguin',x:520,y:600,s:1.9,c:RED},
+  {t:'sock',x:760,y:300,s:1.3,c:RED,d:GREEN},
+  {t:'sock',x:880,y:300,s:1.3,c:GREEN,d:RED},
+  {t:'clock',x:560,y:110,s:1.6,c:TERRA,h:12},
+  {t:'mandarin',x:880,y:740,s:1.5},
+  {t:'mandarin',x:975,y:752,s:1.5},
+  {t:'bear',x:1180,y:560,s:2.2,c:BRN,d:YEL}],
+  q:[['Qar adamın şərfi hansı rəngdə idi?','Какого цвета был шарф у снеговика?','Göy','Синий',[0]],
+     ['Saat neçəni göstərirdi?','Сколько времени показывали часы?','12','12 часов',[4]],
+     ['Divarda neçə corab asılmışdı?','Сколько носков висело на стене?','2','два',[2,3]]],
+  ch:[{i:1,set:{c:YEL},az:'Pinqvinin şərfi sarı oldu',ru:'Шарф пингвина стал жёлтым'},
+      {i:4,set:{h:3},az:'Saat 3-ü göstərir',ru:'Часы показывают 3'},
+      {i:6,del:1,az:'Bir mandarin yox oldu',ru:'Пропал один мандарин'}]},
+ {lvl:'Raund 3 · Orta',t:20,items:[
+  {t:'tree',x:1180,y:240,s:3.3,c:BLUE,n:6,d:YEL},
+  {t:'bear',x:120,y:560,s:2.1,c:BRN,d:RED},
+  {t:'candle',x:470,y:600,s:1.5,c:CRM},
+  {t:'candle',x:540,y:600,s:1.5,c:TERRA},
+  {t:'candle',x:610,y:600,s:1.5,c:YEL},
+  {t:'cane',x:760,y:600,s:1.6,c:RED},
+  {t:'cat',x:880,y:610,s:2,c:ORG},
+  {t:'gift',x:1060,y:720,s:1.1,c:SAGE,d:RED}],
+  q:[['Ayının boynundakı bant hansı rəngdə idi?','Какого цвета был бант у мишки?','Qırmızı','Красный',[1]],
+     ['Neçə şam yanırdı?','Сколько горело свечей?','3','три',[2,3,4]],
+     ['Pişik hansı rəngdə idi?','Какого цвета был кот?','Narıncı','Рыжий',[6]],
+     ['Şam ağacındakı şarlar hansı rəngdə idi?','Какого цвета были шары на ёлке?','Göy','Синие',[0]]],
+  ch:[{i:0,set:{d:RED},az:'Şam ağacının ulduzu qırmızı oldu',ru:'Звезда на ёлке стала красной'},
+      {i:6,set:{d:RED},az:'Pişik papaq geyindi',ru:'Кот надел шапку'},
+      {i:5,del:1,az:'Konfet çubuğu yox oldu',ru:'Пропала конфета-трость'}]},
+ {lvl:'Raund 4 · Çətin',t:20,items:[
+  {t:'clock',x:180,y:110,s:1.5,c:SAGE,h:9},
+  {t:'snowman',x:100,y:440,s:2.3,c:RED,d:GREEN,n:4},
+  {t:'penguin',x:430,y:610,s:1.7,c:BLUE},
+  {t:'gift',x:600,y:640,s:1.6,c:PUR,d:YEL},
+  {t:'gift',x:770,y:705,s:1.1,c:RED,d:CRM},
+  {t:'gift',x:885,y:683,s:1.3,c:GREEN,d:RED},
+  {t:'gift',x:1030,y:722,s:1.0,c:YEL,d:BLUE},
+  {t:'mandarin',x:1160,y:770,s:1.3},
+  {t:'mandarin',x:1235,y:775,s:1.3},
+  {t:'mandarin',x:1198,y:722,s:1.3},
+  {t:'sock',x:700,y:280,s:1.3,c:BLUE,d:CRM},
+  {t:'bear',x:1340,y:585,s:1.8,c:'#ece2d2',d:PUR}],
+  q:[['Neçə mandarin var idi?','Сколько было мандаринов?','3','три',[7,8,9]],
+     ['Qar adamın papağı hansı rəngdə idi?','Какого цвета была шляпа снеговика?','Yaşıl','Зелёная',[1]],
+     ['Saat neçəni göstərirdi?','Сколько времени показывали часы?','9','9 часов',[0]],
+     ['Ən böyük hədiyyə hansı rəngdə idi?','Какого цвета был самый большой подарок?','Bənövşəyi','Фиолетовый',[3]]],
+  ch:[{i:1,set:{d:'#2b2b2b'},az:'Qar adamın papağı qara oldu',ru:'Шляпа снеговика стала чёрной'},
+      {i:0,set:{h:6},az:'Saat 6-nı göstərir',ru:'Часы показывают 6'},
+      {i:6,del:1,az:'Sarı hədiyyə yox oldu',ru:'Пропал жёлтый подарок'},
+      {add:{t:'star',x:930,y:150,s:1.6,c:YEL},az:'Divarda ulduz peyda oldu',ru:'На стене появилась звезда'}]},
+ {lvl:'Raund 5 · Super çətin',t:15,items:[
+  {t:'tree',x:620,y:230,s:3.3,c:RED,n:7,d:YEL},
+  {t:'cat',x:110,y:615,s:1.9,c:BLK,d:RED},
+  {t:'bear',x:300,y:595,s:1.8,c:BRN,d:BLUE},
+  {t:'penguin',x:480,y:650,s:1.5,c:YEL},
+  {t:'snowman',x:1320,y:460,s:2.2,c:PUR,d:RED,n:2},
+  {t:'gift',x:990,y:700,s:1.3,c:BLUE,d:YEL},
+  {t:'gift',x:1130,y:735,s:1,c:RED,d:GREEN},
+  {t:'candle',x:1000,y:560,s:1.2,c:RED},
+  {t:'candle',x:1060,y:560,s:1.2,c:CRM},
+  {t:'clock',x:160,y:110,s:1.5,c:TERRA,h:12},
+  {t:'sock',x:400,y:290,s:1.2,c:GREEN,d:RED},
+  {t:'sock',x:500,y:290,s:1.2,c:RED,d:CRM},
+  {t:'cane',x:1225,y:650,s:1.3,c:RED},
+  {t:'mandarin',x:860,y:792,s:1.2}],
+  q:[['Qara pişiyin papağı hansı rəngdə idi?','Какого цвета была шапка у чёрного кота?','Qırmızı','Красная',[1]],
+     ['Pinqvinin şərfi hansı rəngdə idi?','Какого цвета был шарф у пингвина?','Sarı','Жёлтый',[3]],
+     ['Neçə şam var idi?','Сколько было свечей?','2','две',[7,8]],
+     ['Qar adamın neçə düyməsi var idi?','Сколько пуговиц было у снеговика?','2','две',[4]]],
+  ch:[{i:1,set:{d:GREEN},az:'Pişiyin papağı yaşıl oldu',ru:'Шапка кота стала зелёной'},
+      {i:9,set:{h:4},az:'Saat 4-ü göstərir',ru:'Часы показывают 4'},
+      {i:8,del:1,az:'Ağ şam yox oldu',ru:'Пропала белая свеча'},
+      {add:{t:'mandarin',x:935,y:798,s:1.2},az:'Yeni mandarin peyda oldu',ru:'Появился ещё один мандарин'},
+      {i:11,set:{c:BLUE},az:'Qırmızı corab göy oldu',ru:'Красный носок стал синим'}]}
+];
+
+/* ---------- Game 2 content ---------- */
+const CLUES=[
+ {c:[['Mən soyuğu çox sevirəm','Я очень люблю холод'],['Burnum yerkökündəndir','Мой нос — морковка'],['Yazda əriyirəm','Весной я таю']],a:['Qar adam','Снеговик'],pic:()=>spr('snowman',{c:BLUE,d:NAVY,n:3})},
+ {c:[['Mənim uzun ağ saqqalım var','У меня длинная белая борода'],['Qırmızı kürk geyinirəm','Я ношу красную шубу'],['Yeni ildə uşaqlara hədiyyə gətirirəm','На Новый год я приношу детям подарки']],a:['Şaxta baba','Дед Мороз'],pic:()=>'<span class="bigemo">🎅</span>'},
+ {c:[['Mən qışda da, yayda da yaşılam','Я зелёная и зимой, и летом'],['Məni oyuncaqlarla bəzəyirlər','Меня украшают игрушками'],['Başımda parlaq ulduz var','На макушке у меня яркая звезда']],a:['Şam ağacı','Ёлка'],pic:()=>spr('tree',{c:RED,n:7,d:YEL})},
+ {c:[['Mən quşam, amma uça bilmirəm','Я птица, но не умею летать'],['Elə bil qara-ağ frak geyinmişəm','Я будто в чёрно-белом фраке'],['Buzun üstündə qarnımla sürüşürəm','Я катаюсь по льду на животе']],a:['Pinqvin','Пингвин'],pic:()=>spr('penguin',{c:RED})},
+ {c:[['Məni ancaq gecə görmək olar','Меня видно только ночью'],['Göydə rəngbərəng çiçəklər kimi açılıram','Я распускаюсь в небе разноцветными цветами'],['Saat 12-də hamı göyə baxıb məni gözləyir','В полночь все смотрят в небо и ждут меня']],a:['Fişəng (salyut)','Салют'],pic:()=>'<span class="bigemo">🎆</span>'},
+ {c:[['Mən dəyirmi və narıncıyam','Я круглый и оранжевый'],['İçimdə şirin dilimlər var','Внутри у меня сладкие дольки'],['Yeni il süfrəsində məni hamı gözləyir','Меня ждут на каждом новогоднем столе']],a:['Mandarin','Мандарин'],pic:()=>spr('mandarin',{})}
+];
+const ZOOMS=[
+ {t:'snowman',p:{c:BLUE,d:NAVY,n:3},f:[64,28],a:['Qar adam','Снеговик']},
+ {t:'cat',p:{c:ORG,d:RED},f:[42,38],a:['Pişik','Кот']},
+ {t:'cane',p:{c:RED},f:[22,24],a:['Konfet çubuğu','Конфета-трость']},
+ {t:'bear',p:{c:BRN,d:PUR},f:[72,14],a:['Ayıcıq','Мишка']}
+];
+const ZL=[7,4,2.2,1];
+const EMOJI=[
+ {e:['❄️','👧'],a:['Qar qız','Снегурочка']},
+ {e:['🐻','❄️'],a:['Ağ ayı','Белый медведь']},
+ {e:['🍪','🏠'],a:['Zəncəfilli ev','Пряничный домик']},
+ {e:['🎅','🛷'],a:['Şaxta babanın kirşəsi','Сани Деда Мороза']},
+ {e:['🕛','🎆'],a:['Yeni il gecəsi','Новогодняя ночь']},
+ {e:['🍫','🍡'],a:['Şokoladlı marşmellou','Маршмеллоу в шоколаде']}
+];
+const SOUNDS=[
+ {f:'jingle',a:['«Jingle Bells» mahnısı','Песня «Jingle Bells»']},
+ {f:'shark',a:['«Baby Shark» mahnısı','Песня «Baby Shark»']},
+ {f:'yolka',a:['Şam ağacı mahnısı','«В лесу родилась ёлочка»']},
+ {f:'grass',a:['Çəyirtkə mahnısı','«В траве сидел кузнечик»']},
+ {f:'bday',a:['«Ad günün mübarək» mahnısı','«С днём рождения»']}
+];
+const SECS=[
+ {n:'1-ci tur',h:'Üç ipucu',ru:'Три подсказки',d:'Qutuda nə gizlənib? Hər dəfə bir ipucu açırıq.',dr:'Что спрятано в коробке? Открываем по одной подсказке.',p:'1-ci ipucu ilə: +3 · 2-ci ilə: +2 · 3-cü ilə: +1'},
+ {n:'2-ci tur',h:'Yaxından bax',ru:'Что так близко?',d:'Şəkil çox yaxından görünür və yavaş-yavaş uzaqlaşır.',dr:'Картинка очень близко и потихоньку отдаляется.',p:'Tez tapan: +3 · sonra +2 · sonra +1'},
+ {n:'3-cü tur',h:'Emoji tapmacaları',ru:'Эмодзи-загадки',d:'Şəkilləri birləşdirin və sözü tapın.',dr:'Сложите картинки и угадайте слово.',p:'Düzgün cavab: +1'},
+ {n:'4-cü tur',h:'Səsi tap',ru:'Угадай звук',d:'Diqqətlə qulaq asın! Bu hansı səs və ya mahnıdır?',dr:'Слушайте внимательно! Что это за звук или песня?',p:'Düzgün cavab: +1'}
+];
+
+/* ---------- Steps ---------- */
+const steps=[{k:'home'},{k:'intro',g:1}];
+ROOMS.forEach((R,ri)=>{steps.push({k:'mem',ri});R.q.forEach((_,qi)=>steps.push({k:'q',ri,qi}));steps.push({k:'diff',ri})});
+steps.push({k:'mid'},{k:'intro',g:2},{k:'sec',s:0});CLUES.forEach((_,ci)=>steps.push({k:'clue',ci}));
+steps.push({k:'sec',s:1});ZOOMS.forEach((_,ci)=>steps.push({k:'zoom',ci}));
+steps.push({k:'sec',s:2});EMOJI.forEach((_,ci)=>steps.push({k:'emoji',ci}));
+steps.push({k:'sec',s:3});SOUNDS.forEach((_,ci)=>steps.push({k:'sound',ci}));
+steps.push({k:'final'});
+const MAXR={mem:1,q:1,diff:1,clue:3,zoom:3,emoji:1,sound:1};
+const idx=f=>steps.findIndex(f);
+
+/* ---------- State ---------- */
+const TC=[TERRA,SAGE,YEL,'#9cc3e6'],TN=['Qar dənələri','Ulduzlar','Pinqvinlər','Marallar'];
+const mk=n=>[...Array(n)].map((_,k)=>({n:TN[k],c:TC[k],s:0}));
+let st={i:0,r:0,cmp:0,teams:mk(3)};
+function save(){try{localStorage.setItem('ak-ny-games',JSON.stringify(st))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('ak-ny-games')||'null')}catch(e){return null}}
+
+/* ---------- Audio ---------- */
+let AC;
+function ac(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t,d,type='triangle',v=.22){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function noise(t,d,freq,v=.12){const c=ac(),len=Math.floor(c.sampleRate*d),b=c.createBuffer(1,len,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<len;i++)a[i]=(Math.random()*2-1)*(1-i/len)**3;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=1.2;g.gain.value=v;s.connect(f).connect(g).connect(c.destination);s.start(t)}
+function bell(f,t,v=.3){[[1,1],[2.01,.5],[2.76,.35],[4.07,.2]].forEach(([m,a])=>tone(f*m,t,2.4/m+.4,'sine',v*a))}
+const NI={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function hz(n){const m=n.match(/^([A-G])(b|#)?(\d)$/),k=NI[m[1]]+(m[2]==='b'?-1:m[2]==='#'?1:0)+12*(+m[3]+1);return 440*2**((k-69)/12)}
+function mel(str,bpm,bells){const c=ac(),b=60/bpm;let t=c.currentTime+.08;str.split(' ').forEach(x=>{const[n,l]=x.split(':'),d=+l*b;if(n!=='R'){tone(hz(n),t,d*.95,'triangle',.25);tone(hz(n)/2,t,d*.9,'sine',.08)}if(bells)for(let q=0;q<d-.01;q+=b)noise(t+q,.12,7000,.18);t+=d});return t-c.currentTime}
+const SFX={
+ jingle:()=>mel('E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2',210,1),
+ yolka:()=>mel('C4:1 A4:1 A4:1 G4:1 A4:1 F4:1 C4:1 C4:1 C4:1 A4:1 A4:1 Bb4:1 G4:1 C5:3 R:1 C5:1 D5:1 D5:1 Bb4:1 Bb4:1 A4:1 G4:1 F4:1 F4:1 A4:1 A4:1 G4:1 A4:1 F4:3',170),
+ bday:()=>mel('G4:.75 G4:.25 A4:1 G4:1 C5:1 B4:2 G4:.75 G4:.25 A4:1 G4:1 D5:1 C5:2 G4:.75 G4:.25 G5:1 E5:1 C5:1 B4:1 A4:2',120),
+ shark:()=>{const x='D4:.5 E4:.5 G4:.5 G4:.5 G4:.5 G4:.25 G4:.5 G4:.25 G4:.5 R:.5 ';return mel(x+x+x+'D4:.5 E4:.5 G4:.5 G4:.5 F#4:2',125)},
+ grass:()=>mel('A4:.5 E4:.5 A4:.5 E4:.5 A4:.5 G#4:.5 G#4:1 G#4:.5 E4:.5 G#4:.5 E4:.5 G#4:.5 A4:.5 A4:1 A4:.5 E4:.5 A4:.5 E4:.5 A4:.5 G#4:.5 G#4:1 G#4:.5 E4:.5 G#4:.5 E4:.5 G#4:.5 A4:.5 A4:1',150)
+};
+function beep(f,d=.15){try{tone(f,ac().currentTime+.01,d,'sine',.25)}catch(e){}}
+
+/* ---------- Views ---------- */
+const BOX=open=>`<svg class="box${open?' open':''}" viewBox="-20 -70 240 270" aria-hidden="true"><rect x="10" y="82" width="180" height="110" rx="10" fill="${TERRA}"/><rect x="10" y="82" width="180" height="20" fill="#0001"/><rect x="88" y="82" width="24" height="110" fill="${YEL}"/>${open?'':`<text x="100" y="168" text-anchor="middle" font-family="Lora,serif" font-weight="700" font-size="70" fill="${CRM}">?</text>`}<g class="lid"><rect x="0" y="48" width="200" height="38" rx="9" fill="#e79a80"/><rect x="88" y="48" width="24" height="38" fill="${YEL}"/><ellipse cx="72" cy="30" rx="30" ry="15" fill="${YEL}" transform="rotate(-24 72 30)"/><ellipse cx="128" cy="30" rx="30" ry="15" fill="${YEL}" transform="rotate(24 128 30)"/><circle cx="100" cy="38" r="12" fill="#e9b85a"/></g></svg>`;
+const ord=n=>n+(n<5?' отличия':' отличий');
+const V={
+ home:()=>`<div class="home"><div><h2>Yeni il intellektual oyunları</h2><p class="ru" style="font-size:clamp(18px,2vw,28px)">Новогодние интеллектуальные игры</p><p class="meta">Active Kids · 29 dekabr · 2 oyun · təxminən 40 dəqiqə</p></div>
+ <div class="cards"><button class="gcard" data-go="1">${spr('cat',{c:GREY,d:RED})}<span><b>1. Şaxta babanın sirli otağı</b><i>Тайная комната Деда Мороза</i><i>Yaddaş oyunu · 5 raund · fərqləri tap</i><em>~18 dəq</em></span></button>
+ <button class="gcard" data-go="2">${BOX(0)}<span><b>2. Sirli hədiyyə qutusu</b><i>Таинственная подарочная коробка</i><i>İpucu, yaxından bax, emoji, səs</i><em>~20 dəq</em></span></button></div>
+ <div class="setup">Komandalar: ${[2,3,4].map(n=>`<button class="hb${st.teams.length===n?' on':''}" data-tn="${n}">${n}</button>`).join('')}<button class="hb" id="rst">Xalları sıfırla</button>
+ <p class="keys">Komanda adlarını aşağıda dəyişə bilərsiniz. Klaviatura: → və ya Boşluq növbəti, ← geri, F tam ekran, 1–4 komandaya +1 xal (Shift ilə −1).</p></div></div>`,
+ intro:s=>s.g===1?`<div class="intro"><div class="pic">${spr('cat',{c:GREY,d:RED})}</div><div><div class="secn">Oyun 1 · Игра 1</div><h2>Şaxta babanın sirli otağı</h2><p class="ru" style="font-size:clamp(18px,2vw,28px)">Тайная комната Деда Мороза</p><ol>
+  <li>Otağa diqqətlə baxın, cəmi 20 saniyə!<small>Смотрите на комнату — всего 20 секунд!</small></li>
+  <li>Otaq gizlənəcək. Suallara cavab verin.<small>Комната спрячется. Отвечайте на вопросы.</small></li>
+  <li>Otaq qayıdacaq, amma nə isə dəyişəcək. Fərqləri tapın!<small>Комната вернётся, но что-то изменится. Найдите отличия!</small></li></ol>
+  <div class="pts">Hər düzgün cavab və hər fərq: +1 xal</div></div></div>`
+ :`<div class="intro"><div class="pic">${BOX(0)}</div><div><div class="secn">Oyun 2 · Игра 2</div><h2>Sirli hədiyyə qutusu</h2><p class="ru" style="font-size:clamp(18px,2vw,28px)">Таинственная подарочная коробка</p><ol>${SECS.map(x=>`<li>${x.h}<small>${x.ru}</small></li>`).join('')}</ol><div class="pts">Bilən komanda əlini qaldırır! · Кто знает — поднимает руку!</div></div></div>`,
+ mid:()=>{const t=[...st.teams].sort((a,b)=>b.s-a.s);return `<div class="center"><div class="secn">Fasilə · Перерыв</div><h2 style="font:700 clamp(36px,5vw,76px)/1.05 Lora,serif;margin:0;color:var(--b)">1-ci oyun bitdi!</h2><p class="ru" style="font-size:clamp(18px,2vw,28px)">Первая игра окончена!</p><p class="hint">İndi öndədir: ${esc(t[0].n)} · ${t[0].s} xal</p><div class="pts">Hazırsınız? Sirli hədiyyə qutusu gəlir!</div></div>`},
+ sec:s=>{const x=SECS[s.s];return `<div class="center"><div class="secn">${x.n}</div><h2 style="font:700 clamp(44px,6.5vw,100px)/1.05 Lora,serif;margin:0;color:var(--b)">${x.h}</h2><p class="ru" style="font-size:clamp(20px,2.4vw,34px)">${x.ru}</p><p class="hint" style="max-width:900px">${x.d}<small style="display:block">${x.dr}</small></p><div class="pts">${x.p}</div></div>`},
+ mem:(s,r)=>{const R=ROOMS[s.ri];return `<div class="scene">${scene(R.items)}</div><div class="chip">${R.lvl} · Yadda saxla! <small>Запоминай!</small></div>`+(r?`<div class="curtain"><div><h2>Otaq gizləndi!</h2><p>Комната спряталась!</p><p style="color:var(--s)">Kim nə yadda saxladı? Suallar gəlir…</p></div></div>`:`<div class="timer" id="tmr" style="--p:100"><span>${R.t}</span></div>`)},
+ q:(s,r)=>{const R=ROOMS[s.ri],Q=R.q[s.qi];return `<div class="qgrid"><div><div class="qnum">Raund ${s.ri+1} · Sual ${s.qi+1}/${R.q.length}</div><div class="qtext">${Q[0]}<span class="ru">${Q[1]}</span></div>${r?`<div class="ans">${Q[2]}<small>${Q[3]}</small></div>`:`<div class="pts">+1 xal</div>`}</div><div class="qside">${r?scene(R.items,Q[4].map(k=>R.items[k])):`<div class="curtain"><span class="qm">?</span></div>`}</div></div>`},
+ diff:(s,r)=>{const R=ROOMS[s.ri],{a,marks}=applyDiff(R.items,R.ch),n=R.ch.length;if(!r)return `<div class="scene">${scene(a)}</div><div class="chip">Nə dəyişdi? ${n} fərq tap! <small>Найди ${ord(n)}!</small></div><div class="pts fl">Hər fərq: +1 xal</div>`;return `<div class="qgrid"><div><div class="qnum">Raund ${s.ri+1} · ${n} fərq</div><div class="dlist">${R.ch.map((c,k)=>`<span style="animation-delay:${k*.15}s">${k+1}. ${c.az}<small>${c.ru}</small></span>`).join('')}</div><button class="hb" id="cmp">${st.cmp?'Yeni otağa bax':'Əvvəlki otağa bax'}</button></div><div class="qside">${scene(st.cmp?R.items:a,marks)}</div></div>`},
+ clue:(s,r)=>{const C=CLUES[s.ci];return `<div class="cgrid"><div class="boxw">${BOX(r>=3)}${r>=3?`<div class="reveal">${C.pic()}</div>`:''}</div><div><div class="qnum">Qutu ${s.ci+1}/${CLUES.length} · Mən kiməm? <small>Кто я?</small></div>${C.c.slice(0,Math.min(r+1,3)).map((c,k)=>`<div class="clue"><b class="pts">+${3-k}</b><div>${c[0]}<span class="ru">${c[1]}</span></div></div>`).join('')}${r>=3?`<div class="ans">${C.a[0]}<small>${C.a[1]}</small></div>`:''}</div></div>`},
+ zoom:(s,r)=>{const Z=ZOOMS[s.ci];return `<div class="zgrid"><div class="zf"><svg id="zsvg" viewBox="${zvb(Z,ZL[0]).join(' ')}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[Z.t](Z.p)}</svg></div><div><div class="qnum">Yaxından bax ${s.ci+1}/${ZOOMS.length}</div><div class="qtext">Bu nədir?<span class="ru">Что это?</span></div>${r>=3?`<div class="ans">${Z.a[0]}<small>${Z.a[1]}</small></div>`:`<div class="pts">İndi tapan: +${3-r} xal</div>`}</div></div>`},
+ emoji:(s,r)=>{const E=EMOJI[s.ci];return `<div class="center"><div class="qnum">Emoji tapmacası ${s.ci+1}/${EMOJI.length}</div><div class="emo">${E.e.join('<span>+</span>')}</div>${r?`<div class="ans">${E.a[0]}<small>${E.a[1]}</small></div>`:`<div class="pts">+1 xal</div>`}</div>`},
+ sound:(s,r)=>{const D=SOUNDS[s.ci];return `<div class="center"><div class="qnum">Səsi tap ${s.ci+1}/${SOUNDS.length}</div><button id="play" class="play" aria-label="Səsi oynat"><svg viewBox="0 0 100 100"><path d="M34 24 L78 50 L34 76Z" fill="${NAVY}"/></svg></button><p class="hint">${r?'Yenidən dinlə':'Basın və dinləyin'} <small>${r?'Послушать ещё раз':'Нажмите и слушайте'}</small></p>${r?`<div class="ans">${D.a[0]}<small>${D.a[1]}</small></div>`:`<div class="pts">+1 xal</div>`}</div>`},
+ final:()=>{const t=[...st.teams].sort((a,b)=>b.s-a.s),top=t[0].s,win=t.filter(x=>x.s===top),mx=Math.max(1,top),tie=win.length>1;return `<div class="center fin"><div class="secn">Təbriklər! · Поздравляем!</div><h2>${tie?'Heç-heçə! Hamı qalibdir!':'Qalib: '+esc(win[0].n)}</h2><p class="ru" style="font-size:clamp(18px,2vw,28px)">${tie?'Ничья! Победили все!':'Команда-победитель!'}</p><div class="pod">${st.teams.map(x=>`<div class="pc" style="--tc:${x.c}"><div class="pn">${esc(x.n)}</div><div class="pb" style="height:${18+72*x.s/mx}%"><b>${x.s}</b></div></div>`).join('')}</div><p>Hamınız əla oynadınız! <small>Вы все молодцы!</small></p></div>`}
+};
+function zvb(Z,z){const[bx,by,bw,bh]=B[Z.t],size=Math.max(bw,bh)*1.15,cx=bx+bw/2,cy=by+bh/2,[fx,fy]=Z.f,w=size/z,x=fx+(cx-fx)/z,y=fy+(cy-fy)/z;return[x-w/2,y-w/2,w,w]}
+function label(s,r){const m=MAXR[s.k]||0;if(s.k==='home')return'Başla →';if(s.k==='final')return'Əsas səhifə';if(r<m){if(s.k==='mem')return'İndi gizlət';if(s.k==='clue')return r<2?'Növbəti ipucu':'Qutunu aç!';if(s.k==='zoom')return r<2?'Uzaqlaşdır':'Cavabı göstər';if(s.k==='diff')return'Fərqləri göstər';return'Cavabı göstər'}if(s.k==='mem')return'Suallara keç →';return'Növbəti →'}
+function prog(s){const k=s.k;if(k==='home')return'Yeni il intellektual oyunları';if(['mem','q','diff'].includes(k))return`Oyun 1 · Raund ${s.ri+1}/5`;if(k==='intro')return`Oyun ${s.g}`;if(k==='mid')return'Fasilə';if(k==='final')return'Nəticələr';const sec={sec:SECS[s.s]?.h,clue:'Üç ipucu',zoom:'Yaxından bax',emoji:'Emoji tapmacaları',sound:'Səsi tap'}[k];return'Oyun 2 · '+sec}
+
+/* ---------- Render ---------- */
+let timer=null,zAnim=null,lastZ={i:-1,z:ZL[0]},curStep=-1;
+function render(){
+ clearInterval(timer);cancelAnimationFrame(zAnim);
+ const s=steps[st.i],r=st.r;
+ if(curStep!==st.i){st.cmp=0;curStep=st.i}
+ $('view').innerHTML=V[s.k](s,r);
+ $('prog').textContent=prog(s);
+ $('next').textContent=label(s,r);
+ $('back').disabled=st.i===0&&r===0;
+ document.querySelectorAll('.conf').forEach(e=>e.remove());
+ if(s.k==='mem'&&r===0){const R=ROOMS[s.ri];let left=R.t;const el=$('tmr');timer=setInterval(()=>{left--;el.style.setProperty('--p',left/R.t*100);el.firstChild.textContent=Math.max(left,0);if(left<=5&&left>0){el.classList.add('low');el.classList.remove('low');void el.offsetWidth;el.classList.add('low');beep(880,.12)}if(left<=0){clearInterval(timer);beep(520,.5);st.r=1;save();render()}},1000)}
+ if(s.k==='zoom'){const Z=ZOOMS[s.ci],to=ZL[Math.min(r,3)],from=lastZ.i===st.i?lastZ.z:ZL[0],svg=$('zsvg'),t0=performance.now(),D=900;svg.setAttribute('viewBox',zvb(Z,from).join(' '));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const step=now=>{const k=reduce?1:Math.min(1,(now-t0)/D),e=1-(1-k)**3,z=from*(to/from)**e;svg.setAttribute('viewBox',zvb(Z,z).join(' '));if(k<1)zAnim=requestAnimationFrame(step)};zAnim=requestAnimationFrame(step);lastZ={i:st.i,z:to}}
+ if(s.k==='final')confetti();
+ const p=$('play');if(p)p.onclick=()=>{try{const d=SFX[SOUNDS[s.ci].f]();p.classList.add('on');setTimeout(()=>p.classList.remove('on'),d*1000)}catch(e){}};
+ const c=$('cmp');if(c)c.onclick=()=>{st.cmp=st.cmp?0:1;render()};
+}
+function teams(){$('teams').innerHTML=st.teams.map((t,k)=>`<div class="tm" style="--tc:${t.c}"><input id="tn${k}" value="${esc(t.n)}" aria-label="Komanda ${k+1} adı" maxlength="24"><div class="sc" id="ts${k}">${t.s}</div><div class="pm"><button data-k="${k}" data-d="-1" aria-label="1 xal çıx">−1</button><button data-k="${k}" data-d="1">+1</button><button data-k="${k}" data-d="2">+2</button><button data-k="${k}" data-d="3">+3</button></div></div>`).join('')}
+function addPts(k,d){const t=st.teams[k];if(!t)return;t.s=Math.max(0,t.s+d);const el=$('ts'+k);el.textContent=t.s;el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');if(d>0)beep(660+d*120,.18);save();const s=steps[st.i];if(s.k==='final'||s.k==='mid')render()}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const w=document.createElement('div');w.className='conf';const C=[TERRA,YEL,SAGE,CRM,'#9cc3e6'];w.innerHTML=[...Array(90)].map(()=>`<i style="left:${Math.random()*100}%;background:${C[Math.random()*5|0]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.5}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');document.body.appendChild(w);try{const c=ac(),t=c.currentTime+.05;['C5','E5','G5','C6'].forEach((n,k)=>tone(hz(n),t+k*.14,.6,'triangle',.2))}catch(e){}}
+function go(i){st.i=Math.max(0,Math.min(steps.length-1,i));st.r=0;save();render()}
+function next(){const s=steps[st.i];if(s.k==='final')return go(0);if(st.r<(MAXR[s.k]||0)){st.r++;save();render()}else go(st.i+1)}
+function back(){if(st.r>0){st.r--;save();render()}else if(st.i>0){st.i--;st.r=0;save();render()}}
+
+/* ---------- Events ---------- */
+$('next').onclick=next;$('back').onclick=back;
+$('home').onclick=()=>go(0);$('res').onclick=()=>go(steps.length-1);
+$('fs').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('view').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(idx(x=>x.k==='intro'&&x.g===+g.dataset.go));const n=e.target.closest('[data-tn]');if(n){const c=+n.dataset.tn;st.teams=st.teams.slice(0,c);while(st.teams.length<c){const k=st.teams.length;st.teams.push({n:TN[k],c:TC[k],s:0})}save();teams();render();return}if(e.target.id==='rst'){st.teams.forEach(t=>t.s=0);save();teams()}});
+$('teams').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)addPts(+b.dataset.k,+b.dataset.d)});
+$('teams').addEventListener('input',e=>{const m=e.target.id.match(/^tn(\d)$/);if(m){st.teams[+m[1]].n=e.target.value;save()}});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Enter'||e.key==='Escape')e.target.blur();return}
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){if(e.key===' '||e.key==='Enter'){if(e.target.tagName==='BUTTON'&&e.target.id!=='next')return}e.preventDefault();next()}
+ else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();back()}
+ else if(e.key==='f'||e.key==='F')$('fs').click();
+ else{const m=e.code.match(/^Digit([1-4])$/);if(m)addPts(+m[1]-1,e.shiftKey?-1:1)}});
+
+function start(d){const saved=d&&d.teams?d:load();if(saved&&Array.isArray(saved.teams)&&saved.teams.length){st={...st,...saved};st.i=Math.min(st.i|0,steps.length-1);st.r=Math.min(st.r|0,MAXR[steps[st.i].k]||0)}teams();render();window.claude?.hot?.snapshot?.(()=>st)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
